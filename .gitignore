@@ -1,1 +1,43 @@
+# Research datasets
+data/
+train.csv
 
+# Experimental outputs
+outputs/
+week1_outputs*/
+week2_outputs*/
+week3_outputs*/
+week3_smoke_outputs*/
+week4_outputs*/
+week4_smoke_outputs*/
+week5_outputs*/
+
+# Trained models and SHAP arrays
+*.joblib
+*.pkl
+*.pickle
+*.npz
+*.npy
+
+# Logs and temporary files
+*.log
+*.tmp
+*.backup
+.partial_*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+.env
+.env.*
+
+# Operating system
+.DS_Store
+Thumbs.db
