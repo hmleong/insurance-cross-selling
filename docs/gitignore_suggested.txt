@@ -1,0 +1,17 @@
+# Merge into the existing .gitignore
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+.env.*
+/data/
+/outputs/
+week*_outputs*/
+*.joblib
+*.pkl
+*.npz
+*.npy
+*.log
+train.csv
+*ids.csv
+*probabilities.csv
