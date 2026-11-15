@@ -1,0 +1,30 @@
+
+# MRP5025 Data Science Capstone Project 2
+# Recorded Python version: 3.13.18
+
+# Core experimental dependencies
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+catboost==1.2.10
+
+# Explainable AI
+shap==0.54.1
+
+# Statistical analysis
+scipy
+
+# Data visualisation
+matplotlib
+seaborn
+
+# Model persistence
+joblib
+
+# Runtime monitoring
+psutil
+
+# Notebook execution
+jupyter
