@@ -7,7 +7,6 @@
 **Research Status:** Experimental implementation and validation in progress
 
 ---
-
 ## 1. Project Overview
 
 This research investigates the application of explainable machine learning to insurance cross-sell response prediction using an imbalanced customer dataset.
