@@ -4,7 +4,7 @@
 
 **Programme:** Master of Data Science, Sunway University  
 **Module:** MRP5025 — Capstone Project 2  
-**Research Status:** Experimental implementation and validation in progress
+**Research Status:** Final capstone analysis completed
 
 ---
 ## 1. Project Overview
@@ -54,7 +54,7 @@ The study uses the [Kaggle Health Insurance Cross-Sell Prediction Dataset](https
 | Validation partition | 20% |
 | Testing partition | 20% |
 
-The target represents customer interest in vehicle insurance rather than confirmed insurance purchases.
+The target records customer interest in vehicle insurance. Measuring purchases or campaign impact requires additional data.
 
 ## 5. Experimental Configuration
 
@@ -79,12 +79,12 @@ The target represents customer interest in vehicle insurance rather than confirm
 | Machine-learning algorithms | 4 |
 | Imbalance treatments | 4 |
 | Model-treatment configurations | 16 |
-| Retraining replicates | 30 |
-| Planned full model fits | 480 |
+| Retraining replicates per configuration | 30 |
+| Completed model fits | 480 |
 | Training subsample per replicate | 50% of training partition |
 | SHAP explanation observations | 5,000 |
 | SHAP background observations | 500 |
-| Planned pairwise stability comparisons | 6,960 |
+| Unique refit pairs per configuration | 435 |
 
 All model-treatment configurations use paired training subsamples within each replicate to support fair comparison.
 
@@ -95,7 +95,6 @@ All model-treatment configurations use paired training subsamples within each re
 | Metric | Purpose |
 |---|---|
 | Average Precision (AP) | Primary ranking performance metric |
-| PR-AUC | Precision-recall performance |
 | ROC-AUC | Classification discrimination |
 | Precision@10% | Positive response rate among top-ranked customers |
 | Recall@10% | Proportion of positive responses captured |
@@ -109,11 +108,8 @@ All model-treatment configurations use paired training subsamples within each re
 | Metric | Purpose |
 |---|---|
 | Top-3 Jaccard similarity | Agreement of leading features |
-| Top-1 agreement | Consistency of the most important feature |
-| Kendall's tau-b | Pairwise feature ranking agreement |
-| Kendall's W | Overall ranking concordance |
-| Direction consistency | Stability of SHAP contribution signs |
-| Feature rank standard deviation | Variability of feature rankings |
+
+The primary stability analysis uses a fixed cohort of 5,000 held-out customers and compares top-three feature membership across refits for each customer.
 
 Cramér's V is used as a supporting diagnostic to investigate categorical feature associations and their potential relationship with explanation instability.
 
@@ -161,7 +157,7 @@ insurance-cross-selling/
 | [Week 3 — Full Experiments](notebooks/03_Week3_Full_Experiments.ipynb) | Full 480-fit experimental framework |
 | [Week 4 — Original SHAP](notebooks/04_Week4_SHAP_Stability.ipynb) | Original explanation stability implementation |
 | [Week 4b — Model Progress](notebooks/04b_Week4_SHAP_Model_Progress.ipynb) | Individual model selection and live batch progress |
-| [Week 4c — RF32 V5](notebooks/04c_Week4_SHAP_RF32_V5.ipynb) | Random Forest Float32 numerical correction |
+| [Week 4c — RF32 V5](notebooks/04c_Week4_SHAP_RF32_V5.ipynb) | Historical Random Forest Float32 diagnostic |
 | [Week 5 — Integrated Analysis](notebooks/05_Week5_Integrated_Analysis.ipynb) | Consolidated research results and trade-off analysis |
 
 ## 10. Source-Code Version History
@@ -171,26 +167,18 @@ insurance-cross-selling/
 | [Week 3](src/week3/) | Model development, repeated retraining and performance evaluation |
 | [Week 4 Original](src/week4_original/) | Initial SHAP explanation stability implementation |
 | [Week 4 Model Progress](src/week4_model_progress/) | Model selection and live progress reporting |
-| [Week 4 RF32 V5](src/week4_rf32_v5/) | Random Forest Float32 input conversion and numerical verification |
+| [Week 4 RF32 V5](src/week4_rf32_v5/) | Historical Random Forest Float32 input conversion and diagnostics |
 
 Previous implementations are retained to support experimental traceability and reproducibility.
 
-## 11. Current Research Progress
+## 11. Final Results
 
-- [x] Dataset audit and exploratory data analysis
-- [x] Preliminary model comparison
-- [x] Imbalance treatment pilot
-- [x] Full retraining implementation
-- [x] SHAP explanation stability implementation
-- [x] Random Forest prediction reproduction verification
-- [x] 32-observation SHAP numerical diagnostic
-- [x] 256-observation SHAP numerical diagnostic
-- [ ] Full-sample SHAP numerical verification
-- [ ] Complete SHAP stability analysis
-- [ ] Integrated research findings
-- [ ] Final research report
+The final analysis includes 480 predictive fits and 480 corresponding sets of SHAP attributions across 16 configurations. The final Random Forest explanations use original-feature Permutation SHAP.
 
-The Random Forest Float32 implementation has passed preliminary numerical diagnostics on 32 and 256 explanation observations. Full-sample verification remains in progress.
+- Untreated CatBoost achieved the highest mean AP (0.3651) and precision at the 10% contact limit (38.82%). Its average shortlist included approximately 2,025 more customers with recorded interest than expected under random selection.
+- All 12 treated configurations had lower mean Lift@10% and higher mean Brier scores than their respective untreated baselines. Class weighting raised Random Forest’s mean AP by approximately 0.0005.
+- Untreated Logistic Regression had the highest mean customer-level top-three Jaccard similarity (0.9811, as reported). Class weighting increased CatBoost’s mean Jaccard similarity from 0.8705 to 0.9068, while its mean Brier score rose from 0.0869 to 0.1738.
+- Across all 16 configurations, adding the last ten refits changed mean Jaccard similarity by less than 0.01. The largest absolute difference was 0.00675 for XGBoost with random undersampling.
 
 ## 12. Reproducibility
 
@@ -220,10 +208,8 @@ Predictive ranking performance on a public benchmark dataset does not establish 
 
 Repeated retraining results and pairwise stability comparisons are statistically dependent and require appropriate interpretation.
 
-Computational feasibility and full-sample explanation accuracy remain important considerations for the final experimental evaluation.
+Top-three Jaccard measures agreement in feature membership. Feature order, attribution direction and magnitude require separate analysis. Cross-classifier comparisons may also reflect differences in the SHAP procedures.
 
 ## 14. Academic Purpose
 
 This repository supports the implementation, validation and documentation of the Master of Data Science Capstone Project 2 research at Sunway University.
-
-The research remains under development. Preliminary findings should not be interpreted as final research conclusions.
