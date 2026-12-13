@@ -136,6 +136,7 @@ insurance-cross-selling/
 │   ├── 04_Week4_SHAP_Stability.ipynb
 │   ├── 04b_Week4_SHAP_Model_Progress.ipynb
 │   ├── 04c_Week4_SHAP_RF32_V5.ipynb
+|   ├── 04d_Week4_RF_Permutation_SHAP.ipynb
 │   └── 05_Week5_Integrated_Analysis.ipynb
 ├── src/
 │   ├── week3/
@@ -158,6 +159,7 @@ insurance-cross-selling/
 | [Week 4 — Original SHAP](notebooks/04_Week4_SHAP_Stability.ipynb) | Original explanation stability implementation |
 | [Week 4b — Model Progress](notebooks/04b_Week4_SHAP_Model_Progress.ipynb) | Individual model selection and live batch progress |
 | [Week 4c — RF32 V5](notebooks/04c_Week4_SHAP_RF32_V5.ipynb) | Historical Random Forest Float32 diagnostic |
+| [Week 4d — Random Forest Permutation SHAP](REPLACE_WITH_NOTEBOOK_URL) | Original-feature Permutation SHAP used for the final Random Forest explanation analysis |
 | [Week 5 — Integrated Analysis](notebooks/05_Week5_Integrated_Analysis.ipynb) | Consolidated research results and trade-off analysis |
 
 ## 10. Source-Code Version History
