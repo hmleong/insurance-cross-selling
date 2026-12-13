@@ -15,3 +15,31 @@ week*_outputs*/
 train.csv
 *ids.csv
 *probabilities.csv
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local data and experiment outputs
+/data/
+/outputs/
+week*_outputs*/
+train.csv
+*ids.csv
+*probabilities.csv
+
+# Fitted models, attribution arrays and logs
+*.joblib
+*.pkl
+*.npz
+*.npy
+*.log
